@@ -5,7 +5,7 @@ export const SkillsSection = ({ language }: { language: Language }) => {
   const copy = COPY[language];
 
   return (
-    <section className="content-section skills-section" id="competencias">
+    <section className="content-section skills-section" id="competencias" data-reveal>
       <div className="section-index"><span>03</span><span>{copy.skillEyebrow}</span></div>
       <div className="section-body">
         <header className="section-heading">
@@ -14,9 +14,12 @@ export const SkillsSection = ({ language }: { language: Language }) => {
         </header>
         <div className="skill-rows">
           {SKILLS.map((group, index) => (
-            <div className="skill-row" key={group.id}>
+            <div className="skill-row" key={group.id} data-reveal>
               <div className="skill-label"><span>0{index + 1}</span><h3>{copy.skillGroups[group.id]}</h3></div>
-              <ul>{group.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+              <ul>
+                {[...group.technologies, ...("localizedTechnologies" in group ? group.localizedTechnologies[language] : [])]
+                  .map((technology) => <li key={technology}>{technology}</li>)}
+              </ul>
             </div>
           ))}
         </div>
