@@ -72,7 +72,7 @@ export const EDUCATION = [
     id: "mba",
     institution: "Centro Universitário UNIFAFIRE",
     course: { pt: "MBA em Engenharia de Software", en: "MBA in Software Engineering" },
-    period: { pt: "Jun/2025 — nov/2026", en: "Jun/2025 — Nov/2026" },
+    period: { pt: "Jun/2025 — Dez/2026", en: "Jun/2025 — Dez/2026" },
     status: "completed",
   },
   {
