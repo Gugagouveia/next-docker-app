@@ -82,7 +82,6 @@ export default function Home() {
       <section className="portfolio-hero" id="home">
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow"><span />{copy.hello}</p>
             <h1>{copy.titlePrefix}<br /><span>{copy.titleAccent}</span></h1>
             <p className="hero-name">{copy.heroRole}</p>
             <p className="hero-description">{copy.description}</p>

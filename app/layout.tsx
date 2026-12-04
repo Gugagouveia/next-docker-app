@@ -5,7 +5,7 @@ import "./globals.css";
 import { SITE_INFO } from "@/constants/content";
 
 const themeInitializationScript = `(() => {
-  let theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  let theme = "light";
   try {
     const savedTheme = localStorage.getItem("portfolio-theme");
     if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;

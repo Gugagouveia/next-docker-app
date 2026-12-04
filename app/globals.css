@@ -42,8 +42,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .portfolio-hero { min-height: min(780px, calc(100svh - 82px)); padding: 36px max(6.5%, calc((100% - var(--content-width)) / 2)) 0; display: flex; flex-direction: column; background: var(--surface); border-bottom: 1px solid var(--line); }
 .hero-inner { width: 100%; max-width: var(--content-width); min-width: 0; flex: 1; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(440px, .98fr); align-items: center; gap: clamp(40px, 5vw, 72px); }
 .hero-copy { position: relative; z-index: 1; min-width: 0; max-width: 590px; padding: 36px 0; align-self: center; animation: rise-in .7s both; }
-.eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; color: #777b8b; font-size: 11px; font-weight: 700; letter-spacing: 1.45px; white-space: nowrap; }
-.eyebrow span { width: 27px; height: 1px; background: var(--primary); }
+
 .hero-copy h1 { margin: 0; color: var(--foreground); font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: clamp(66px, 6.4vw, 92px); font-weight: 750; letter-spacing: -.06em; line-height: .94; white-space: nowrap; }
 .hero-copy h1 span { color: var(--primary); font-style: italic; }
 .hero-name { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; color: #42465a; font-size: 16px; font-weight: 650; letter-spacing: .005em; white-space: nowrap; }
@@ -170,7 +169,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .portfolio-hero { min-height: 0; padding: 24px 6% 0; }
   .hero-inner { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hero-copy { width: 100%; padding: 45px 0 27px; }
-  .eyebrow { margin-bottom: 21px; font-size: 8px; letter-spacing: 1.2px; }
   .hero-copy h1 { font-size: clamp(56px, 12vw, 78px); }
   .hero-name { margin-top: 16px; white-space: normal; }
   .hero-description { width: 100%; max-width: 340px; font-size: 14px; overflow-wrap: anywhere; }
