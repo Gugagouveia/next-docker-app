@@ -48,6 +48,8 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Portfólio
 
+A versão 2.0 foi reconstruída em torno do conceito **Engenharia em movimento**, com navegação flutuante, trajetória interativa, explorador de tecnologias e Connection Lab. Consulte [o relatório do redesign](docs/redesign-v2.md) para decisões, arquivos, execução e evidências de validação.
+
 - Use `Ctrl+K` (ou `⌘K` no macOS) para abrir a navegação rápida.
 - O seletor no cabeçalho alterna idioma e tema claro/escuro.
 - Os currículos em PDF ficam disponíveis na seção de contato.

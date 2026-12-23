@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type Keybo
 import { ArrowDown, Command, Search, X } from "lucide-react";
 import { COPY, type Language } from "@/constants/i18n";
 import { SITE_INFO } from "@/constants/content";
+import { DESIGN_COPY } from "@/constants/design-copy";
 import { useTheme } from "@/components/ThemeProvider";
 
 interface CommandMenuProps {
@@ -27,6 +28,7 @@ const CV_FILES = {
 export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [navigationTarget, setNavigationTarget] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -34,6 +36,7 @@ export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) =>
   const copy = COPY[language];
   const { theme, toggleTheme } = useTheme();
   const openMenu = useCallback(() => {
+    setNavigationTarget(null);
     setQuery("");
     setIsOpen(true);
   }, []);
@@ -42,7 +45,8 @@ export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) =>
     const section = document.getElementById(sectionId);
     if (!section) return;
     window.history.pushState(null, "", `#${sectionId}`);
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    section.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    setNavigationTarget(sectionId);
   }, []);
 
   const downloadCv = useCallback((cvLanguage: Language) => {
@@ -57,6 +61,7 @@ export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) =>
     { id: "profile", label: copy.profile, group: copy.navigationGroup, keywords: "profile perfil sobre about", run: () => runNavigation("sobre") },
     { id: "experience", label: copy.experienceNav, group: copy.navigationGroup, keywords: "experience experiência carreira career", run: () => runNavigation("experiencia") },
     { id: "skills", label: copy.skillsNav, group: copy.navigationGroup, keywords: "skills competências stack", run: () => runNavigation("competencias") },
+    { id: "lab", label: DESIGN_COPY[language].labNav, group: copy.navigationGroup, keywords: "laboratório lab playground arquitetura architecture", run: () => runNavigation("laboratorio") },
     { id: "education", label: copy.educationNav, group: copy.navigationGroup, keywords: "education formação", run: () => runNavigation("formacao") },
     { id: "contact", label: copy.contact, group: copy.navigationGroup, keywords: "contact contato", run: () => runNavigation("contato") },
     { id: "cv-pt", label: copy.downloadCvPt, group: copy.resourcesGroup, keywords: "currículo curriculum resume pdf português portuguese", run: () => downloadCv("pt") },
@@ -68,13 +73,14 @@ export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) =>
     { id: "linkedin", label: copy.linkedin, group: copy.socialGroup, keywords: "linkedin rede social social", run: () => window.open(SITE_INFO.linkedin, "_blank", "noopener,noreferrer") },
     { id: "whatsapp", label: copy.phone, group: copy.socialGroup, keywords: "whatsapp telefone phone", run: () => window.open(SITE_INFO.whatsapp, "_blank", "noopener,noreferrer") },
     { id: "email", label: copy.email, group: copy.socialGroup, keywords: "email e-mail contato mail", run: () => { window.location.href = `mailto:${SITE_INFO.email}`; } },
-  ], [copy, downloadCv, onChangeLanguage, runNavigation, theme, toggleTheme]);
+  ], [copy, downloadCv, language, onChangeLanguage, runNavigation, theme, toggleTheme]);
 
   const filteredCommands = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
+    const normalize = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
+    const normalizedQuery = normalize(query.trim());
     if (!normalizedQuery) return commands;
     return commands.filter((command) =>
-      `${command.label} ${command.group} ${command.keywords}`.toLocaleLowerCase().includes(normalizedQuery),
+      normalize(`${command.label} ${command.group} ${command.keywords}`).includes(normalizedQuery),
     );
   }, [commands, query]);
 
@@ -121,6 +127,13 @@ export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) =>
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (isOpen || !navigationTarget) return;
+    const destination = document.getElementById(navigationTarget);
+    destination?.setAttribute("tabindex", "-1");
+    destination?.focus({ preventScroll: true });
+  }, [isOpen, navigationTarget]);
+
   const selectCommand = (command: CommandItem) => {
     setIsOpen(false);
     command.run();
@@ -130,7 +143,8 @@ export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) =>
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
     const activeIndex = commandRefs.current.findIndex((button) => button === document.activeElement);
     if (activeIndex === -1) {
-      if (event.key === "ArrowDown") commandRefs.current[0]?.focus();
+      event.preventDefault();
+      commandRefs.current[event.key === "ArrowDown" ? 0 : filteredCommands.length - 1]?.focus();
       return;
     }
     event.preventDefault();
@@ -181,6 +195,7 @@ export const CommandMenu = ({ language, onChangeLanguage }: CommandMenuProps) =>
             <label className="command-search">
               <Search size={17} />
               <input
+                aria-label={copy.commandPlaceholder}
                 autoComplete="off"
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={copy.commandPlaceholder}

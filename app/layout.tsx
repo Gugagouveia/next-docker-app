@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 import { SITE_INFO } from "@/constants/content";
 
 const themeInitializationScript = `(() => {
-  let theme = "light";
+  let theme = "dark";
   try {
     const savedTheme = localStorage.getItem("portfolio-theme");
     if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
@@ -21,6 +22,8 @@ export const viewport = {
 };
 
 const siteTitle = `${SITE_INFO.name} — ${SITE_INFO.title}`;
+const geist = localFont({ src: "./fonts/geist-latin.woff2", variable: "--font-geist", display: "swap", weight: "100 900" });
+const geistMono = localFont({ src: "./fonts/geist-mono-latin.woff2", variable: "--font-geist-mono", display: "swap", weight: "100 900", preload: false });
 const siteDescription = `${SITE_INFO.description} Experiência em aplicações web e mobile, APIs REST e mensageria. Recife, PE.`;
 
 export const metadata: Metadata = {
@@ -52,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <Script id="theme-initializer" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
       </head>
-      <body className="bg-background text-foreground antialiased">
+      <body className={`${geist.variable} ${geistMono.variable}`}>
         <ThemeProvider>
           {children}
         </ThemeProvider>

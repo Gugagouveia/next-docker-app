@@ -4,3 +4,6 @@ README.md
 .next
 .git
 .gitignore
+.qa-tools
+artifacts
+*.tsbuildinfo

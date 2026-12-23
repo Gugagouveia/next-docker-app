@@ -15,7 +15,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const subscribeToTheme = (onChange: () => void) => {
   const handleStorage = (event: StorageEvent) => {
     if (event.key !== "portfolio-theme") return;
-    const nextTheme = event.newValue === "dark" ? "dark" : "light";
+    const nextTheme = event.newValue === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
     onChange();
   };
@@ -28,8 +28,8 @@ const subscribeToTheme = (onChange: () => void) => {
   };
 };
 
-const getThemeSnapshot = (): Theme => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-const getServerThemeSnapshot = (): Theme => "light";
+const getThemeSnapshot = (): Theme => document.documentElement.dataset.theme === "light" ? "light" : "dark";
+const getServerThemeSnapshot = (): Theme => "dark";
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);

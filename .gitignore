@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/.qa-tools/
+/artifacts/
 
 # next.js
 /.next/

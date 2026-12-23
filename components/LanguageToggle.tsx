@@ -9,8 +9,8 @@ interface LanguageToggleProps {
 
 export const LanguageToggle = ({ language, onChange }: LanguageToggleProps) => (
   <div className="language-toggle" role="group" aria-label={language === "pt" ? "Selecionar idioma" : "Choose language"}>
-    <button className={language === "en" ? "selected" : ""} aria-pressed={language === "en"} onClick={() => onChange("en")} type="button">ENG</button>
+    <button className={language === "en" ? "selected" : ""} aria-label="EN — English" aria-pressed={language === "en"} onClick={() => onChange("en")} type="button">EN</button>
     <span>/</span>
-    <button className={language === "pt" ? "selected" : ""} aria-pressed={language === "pt"} onClick={() => onChange("pt")} type="button">PT</button>
+    <button className={language === "pt" ? "selected" : ""} aria-label="PT — Português" aria-pressed={language === "pt"} onClick={() => onChange("pt")} type="button">PT</button>
   </div>
 );
